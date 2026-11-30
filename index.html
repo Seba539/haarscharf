@@ -542,11 +542,6 @@
   .row.zusatz { padding: 7px 0 7px 14px; font-size: 14px; color: #cfc6b8; border-left: 2px solid rgba(201,166,107,.45); border-bottom-style: dashed; }
   .row.zusatz .p { font-size: 14px; }
   .herren .hinweis { color: #a89c8a; }
-  @media (min-width: 900px) {
-    #tDamen { max-width: 1000px; }
-    #tDamen .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
-    #tDamen .zwei > div > h4:first-child { margin-top: 18px; }
-  }
   @media (max-width: 560px) { .tafel { padding: 22px 18px !important; } .preis-reiter { margin-top: 28px; } }
 
   /* Seit 30.11.2026: jede Kategorie als eigenes Kästchen */
@@ -558,6 +553,11 @@
   .fussnote.allg { margin: 10px 4px 0; }
   #tDamen .zwei > div > .kat:first-child { margin-top: 16px; }
   @media (max-width: 560px) { .tafel { padding: 18px 12px !important; } .tafel > h3, .tafel > .spalte-text { padding: 0 6px; } .kat { padding: 4px 14px 6px; } }
+
+
+  /* Unterüberschrift im Kasten, z. B. „Spitzen schneiden“ bei Haarschnitt */
+  .unterkat { display: flex; align-items: center; gap: 12px; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hell, #c9a66b); margin: 20px 0 2px; }
+  .unterkat::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
 </style>
 </head>
 <body>
@@ -629,13 +629,14 @@
       <div class="spalte tafel" id="tDamen" role="tabpanel">
         <h3>Damen</h3>
         <p class="spalte-text">Ob Spitzen nachschneiden, ein neuer Look oder ein mutiger Kurzhaarschnitt: Wir beraten dich in Ruhe und finden gemeinsam den Schnitt, der zu deinem Haar passt.</p>
-        <div class="zwei"><div>
         <div class="kat">
         <h4>Haarschnitt</h4>
         <p class="fussnote unter">Beratung, Waschen und Schnitt, ohne Föhnen</p>
         <div class="row"><span>kurz<small class="inkl">je nach Haarfülle</small></span><span class="p">28 / 30 €</span></div>
         <div class="row"><span>mittel</span><span class="p">35 €</span></div>
         <div class="row"><span>lang</span><span class="p">39 €</span></div>
+        <h5 class="unterkat">Spitzen schneiden</h5>
+        <div class="row"><span>Refresh Cut<small class="inkl">Nur Spitzen schneiden bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
         </div>
         <div class="kat">
         <h4>Waschen, Schneiden, Föhnen</h4>
@@ -643,10 +644,6 @@
         <div class="row"><span>kurz</span><span class="p">38 €</span></div>
         <div class="row"><span>mittel</span><span class="p">48 €</span></div>
         <div class="row"><span>lang</span><span class="p">58 €</span></div>
-        </div>
-        <div class="kat">
-        <h4>Spitzen schneiden</h4>
-        <div class="row"><span>Refresh Cut<small class="inkl">Nur Spitzen schneiden bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
         </div>
         <p class="fussnote allg">Die Damenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
         <div class="kat">
@@ -665,7 +662,6 @@
         <div class="row"><span>lang</span><span class="p">105 €</span></div>
 
         </div>
-        </div><div>
         <div class="kat">
         <h4>Haarfarbe / Tönung</h4>
         <p class="fussnote unter">Je nach Produkt, Materialverbrauch und Haarlänge</p>
@@ -693,7 +689,6 @@
         <div class="row"><span>Brauen färben</span><span class="p">10 €</span></div>
         <div class="row"><span>Wimpern färben</span><span class="p">15 €</span></div>
         </div>
-        </div></div>
       </div>
 
       <div class="spalte tafel" id="tHerren" role="tabpanel" hidden>
