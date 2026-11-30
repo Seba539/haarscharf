@@ -814,7 +814,7 @@
           <div class="chips" style="margin-top:10px">
             <input type="checkbox" id="neu" value="ja"><label for="neu">Neuhaarschnitt</label>
           </div>
-          <p class="kal-hinweis" style="text-align:left">Neuhaarschnitt = es kommt viel Länge ab. Das braucht mehr Zeit und kostet je nach Aufwand mehr.</p>
+          <p class="kal-hinweis" style="text-align:left">Neuhaarschnitt = es kommt viel Länge ab. Das braucht mehr Zeit und kostet je nach Aufwand mehr. Das sagen wir dir vorher.</p>
         </div>
 
         <div id="damenOpt" hidden>
@@ -1060,7 +1060,7 @@
       ["Dauerwelle Oberkopf (Herren)", "Dauerwelle Oberkopf", "65 €", "", "Inkl. Waschen und Schneiden."],
     ]],
     ["Kinder", [
-      ["Kinderhaarschnitt", "Kinderhaarschnitt", "18 €", "ca. 20 Min.", "Für Kinder bis 14 Jahre. Wir haben Geduld, auch wenn mal jemand nicht stillsitzen mag. Preis fürs Nachschneiden, ein Neuhaarschnitt kostet je nach Aufwand mehr."],
+      ["Kinderhaarschnitt", "Kinderhaarschnitt", "18 €", "ca. 20 Min.", "Für Kinder bis 14 Jahre. Wir haben Geduld, auch wenn mal jemand nicht stillsitzen mag. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher."],
       ["Etwas anderes (bitte unten schreiben)", "Etwas anderes", "", "", "Du suchst etwas, das hier nicht steht? Schreib es uns einfach unten rein."]
     ]]
   ];
@@ -1086,7 +1086,7 @@
         b.addEventListener("click", function () { waehleLeistung(l[0]); });
         raster.appendChild(b);
       });
-      if (g[0] === "Damen") raster.insertAdjacentHTML("beforeend", '<p class="kal-hinweis" style="text-align:left;grid-column:1/-1;margin:2px 0 0">Du kannst einen Haarschnitt und eine Farbe zusammen auswählen. Die Preise gelten fürs Nachschneiden, ein Neuhaarschnitt kostet je nach Aufwand mehr.</p>');
+      if (g[0] === "Damen") raster.insertAdjacentHTML("beforeend", '<p class="kal-hinweis" style="text-align:left;grid-column:1/-1;margin:2px 0 0">Du kannst einen Haarschnitt und eine Farbe zusammen auswählen. Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>');
     });
   })();
   function zeigeGruppe(name) {
