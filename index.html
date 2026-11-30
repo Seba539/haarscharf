@@ -562,6 +562,14 @@
   /* Hinweis Nachschneiden klein unten in jeder Preistafel (30.11.2026) */
   .hinweis-unten { display: flex; gap: 8px; align-items: flex-start; margin: 16px 4px 0; padding-top: 12px; border-top: 1px solid rgba(201,166,107,.3); font-size: 11px; line-height: 1.45; color: #d9d0c3; }
   .hinweis-unten::before { content: "i"; flex: none; display: grid; place-items: center; width: 13px; height: 13px; margin-top: 1px; border: 1px solid #c9a66b; border-radius: 50%; font: italic 600 9px/1 var(--serif); color: #c9a66b; }
+
+  /* Person 2 (seit 30.11.2026): dunkel wie die anderen Felder im Formular */
+  .termin .person-zeile { background: rgba(255,255,255,.05) !important; border: 1px solid #3a352e !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none; padding: 16px; gap: 10px; }
+  .termin .person-zeile b { color: #c9a66b; font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+  .termin .person-zeile input[type=text], .termin .person-zeile select { min-height: 50px; border-radius: 12px; font-size: 16px; }
+  .termin .person-zeile select { -webkit-appearance: none; appearance: none; padding: 0 44px 0 14px;
+    background: #242220 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c9a66b' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center; }
 </style>
 </head>
 <body>
@@ -1327,6 +1335,10 @@
       var z = gewaehlt("zeit"), f = gewaehlt("friseur");
       document.getElementById("zusammen").innerHTML =
         "<b>" + leistungText() + "</b><br>" +
+        [].map.call(document.querySelectorAll("#weitere .person-zeile"), function (zl, i) {
+          var nm = zl.querySelector("input").value.trim().replace(/[<>&"]/g, function (c) { return { "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" }[c]; });
+          return "<b>Person " + (i + 2) + (nm ? " (" + nm + ")" : "") + ": " + zl.querySelector("select").value + "</b><br>";
+        }).join("") +
         TAGNAMEN[gewaehlterTag.getDay()] + ", " + gewaehlterTag.getDate() + "." + (gewaehlterTag.getMonth() + 1) + "., " +
         (z === "egal" ? "ganzer Tag möglich" : z) +
         (f && f !== "egal" ? "<br>bei " + f : "");
