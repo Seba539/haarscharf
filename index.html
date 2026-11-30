@@ -676,10 +676,10 @@
         <div class="kat">
         <h4>Haarfarbe / Tönung</h4>
         <p class="fussnote unter">Je nach Produkt, Materialverbrauch und Haarlänge</p>
-        <div class="row"><span>Ansatzfarbe (2 cm)</span><span class="p">ab 39 €</span></div>
-        <div class="row zusatz"><span>+ Längenfärbung kurz</span><span class="p anfrage">auf Anfrage</span></div>
-        <div class="row zusatz"><span>+ Längenfärbung mittel / Bob</span><span class="p anfrage">auf Anfrage</span></div>
-        <div class="row zusatz"><span>+ Längenfärbung lang</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row"><span>Ansatz färben (bis 2 cm)</span><span class="p">ab 39 €</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben kurz</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben mittel / Bob</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben lang</span><span class="p anfrage">auf Anfrage</span></div>
         <div class="row zusatz"><span>+ Farbnachbehandlung / Haarpflege</span><span class="p">+ 8 €</span></div>
 
         </div>
@@ -802,7 +802,7 @@
               <option>Damen Haarschnitt</option>
               <option>Waschen, Schneiden, Föhnen</option>
               <option>Refresh Cut</option>
-              <option>Komplett färben</option>
+              <option>Komplett färben (Ansatz + Längen)</option>
               <option>Ansatz färben</option>
               <option>Dauerwelle (Damen)</option>
             </optgroup>
@@ -1056,7 +1056,7 @@
       ["Damen Haarschnitt", "Haarschnitt", "28–30 / 35 / 39 €", "Dauer je nach Länge", "Beratung, Waschen und Schnitt, ohne Föhnen."],
       ["Waschen, Schneiden, Föhnen", "Waschen, Schneiden, Föhnen", "38 / 48 / 58 €", "Dauer je nach Länge", "Beratung, Waschen, Schnitt und Föhnen."],
       ["Refresh Cut", "Refresh Cut", "20 €", "", "Nur ein kleines Stück der Spitzen ab, Länge und Form bleiben. Bei langen Haaren, ohne Waschen."],
-      ["Komplett färben", "Komplett färben", "auf Anfrage", "Dauer je nach Länge", "Je nach Produkt, Materialverbrauch und Haarlänge."],
+      ["Komplett färben (Ansatz + Längen)", "Komplett färben (Ansatz + Längen)", "auf Anfrage", "Dauer je nach Länge", "Je nach Produkt, Materialverbrauch und Haarlänge."],
       ["Ansatz färben", "Ansatz färben", "ab 39 €", "", "Je nach Produkt, Materialverbrauch und Haarlänge."],
       ["Dauerwelle (Damen)", "Dauerwelle", "70 / 85 / 105 €", "Dauer je nach Länge", "Inkl. Haarpflege."]
       // Strähnen / Balayage vorerst nicht anfragbar (09.11.2026): erst Beratungsgespräch
@@ -1103,7 +1103,7 @@
   }
   // Damen: ein Haarschnitt und eine Farbe dürfen zusammen gewählt werden, aber nie zwei aus derselben Sorte
   var DAMEN_SCHNITT = ["Damen Haarschnitt", "Waschen, Schneiden, Föhnen"];
-  var DAMEN_FARBE = ["Komplett färben", "Ansatz färben"];
+  var DAMEN_FARBE = ["Komplett färben (Ansatz + Längen)", "Ansatz färben"];
   var damenFarbe = "";
   function waehleLeistung(wert) {
     LEISTUNGEN.forEach(function (g) { g[1].forEach(function (l) { if (l[0] === wert) zeigeGruppe(g[0]); }); });
@@ -1130,7 +1130,7 @@
     document.getElementById("kosmetikOpt").hidden = !l || /^Etwas anderes/.test(l);
     // Damen: Haarlänge abfragen, Preise passend zur gewählten Leistung
     var alle = [l, damenFarbe];
-    var mitLaenge = alle.some(function (x) { return DAMEN_SCHNITT.indexOf(x) >= 0 || x === "Komplett färben" || x === "Dauerwelle (Damen)"; });
+    var mitLaenge = alle.some(function (x) { return DAMEN_SCHNITT.indexOf(x) >= 0 || x === "Komplett färben (Ansatz + Längen)" || x === "Dauerwelle (Damen)"; });
     var mitAnsatz = alle.indexOf("Ansatz färben") >= 0;
     document.getElementById("damenOpt").hidden = !(mitLaenge || mitAnsatz);
     document.getElementById("laengeBox").hidden = !mitLaenge;
