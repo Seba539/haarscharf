@@ -20,6 +20,8 @@ Jede Änderung im Zweig `main` erscheint nach 1–2 Minuten auf https://haarscha
 - **Nichts Privates:** Diese Seite und alle Dateien hier sind öffentlich. Keine privaten Adressen, Telefonnummern, Kontodaten, Passwörter oder Zugangsschlüssel ablegen.
 - **Impressum und Datenschutz** nicht entfernen. Sie stehen seit 18.11.2026 als eigene Seiten in `impressum.html` und `datenschutz.html` und sind unten auf der Startseite verlinkt. Bei neuen Einbindungen (Karten, Videos, Schriften von fremden Servern, Formulare, Tracking) zuerst klären, ob Cookie-Hinweis oder Datenschutzerklärung angepasst werden müssen.
 - Gestaltung: schwarz und gold, wie bisher. Größere Umbauten erst als Vorschlag zeigen, nicht direkt online stellen.
+- **Roter Faden (Wunsch Sebastiano, 30.11.2026):** Jede Änderung muss zum Rest der Seite passen: nur schwarz und gold (keine neuen Farben), dieselben zwei Schriften, dieselbe Art von Kästchen und Überschriften, dieselben Wörter. Steht ein Inhalt an mehreren Stellen (z. B. der Hinweis „Unsere Preise gelten für den normalen Aufwand …“ in Preisliste und Terminanfrage), alle Stellen gleich ändern.
+- **Rechtlich prüfen (Wunsch Sebastiano, 30.11.2026):** Vor jeder Änderung prüfen, ob sie rechtlich in Ordnung ist: Preise als Endpreise inkl. MwSt., keine Gratis-Zusagen oder Versprechen, die man nicht halten muss oder die Ärger machen können (deshalb wurde „Getränke gehen aufs Haus“ entfernt), nur echte Bewertungen, Impressum und Datenschutz passend.
 
 ## Zusammenarbeiten
 - Vor jeder Änderung den neuesten Stand holen (`git pull`), damit niemand die Arbeit der anderen überschreibt.
