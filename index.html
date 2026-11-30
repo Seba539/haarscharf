@@ -527,6 +527,27 @@
   .termin .btn:not(.fill):not(.wa) { background: rgba(255,255,255,.06) !important; color: var(--on-dark); border-color: #4a443b; box-shadow: none !important; }
   .termin .btn.fill { background: linear-gradient(180deg, #fffdf9, #efe7db) !important; color: var(--ink) !important; border-color: var(--on-dark) !important; }
 
+
+  /* Seit 30.11.2026: Preisliste mit Reitern Damen / Herren / Kinder */
+  .preis-reiter { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 520px; margin: 36px auto 22px; padding: 4px; border-radius: 999px;
+    background: #2a2724; border: 1px solid rgba(255,255,255,.12); position: sticky; top: 68px; z-index: 5; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .preis-reiter button { border: 0; background: transparent; border-radius: 999px; min-height: 44px; font: 600 15px var(--sans); color: #cfc6b8; cursor: pointer; }
+  .preis-reiter button[aria-selected="true"] { background: var(--on-dark); color: #111; }
+  .tafel { max-width: 640px; margin: 0 auto; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border: 1px solid rgba(255,255,255,.12); border-radius: 24px; padding: 26px; box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 18px 40px rgba(0,0,0,.35); }
+  .tafel[hidden] { display: none; }
+  .tafel .fussnote.unter { margin: 0 0 2px; }
+  .tafel .row { align-items: baseline; }
+  .tafel .row > span:first-child { min-width: 0; }
+  .row.zusatz { padding: 7px 0 7px 14px; font-size: 14px; color: #cfc6b8; border-left: 2px solid rgba(201,166,107,.45); border-bottom-style: dashed; }
+  .row.zusatz .p { font-size: 14px; }
+  .herren .hinweis { color: #a89c8a; }
+  @media (min-width: 900px) {
+    #tDamen { max-width: 1000px; }
+    #tDamen .zwei { display: grid; grid-template-columns: 1fr 1fr; gap: 0 48px; align-items: start; }
+    #tDamen .zwei > div > h4:first-child { margin-top: 18px; }
+  }
+  @media (max-width: 560px) { .tafel { padding: 22px 18px !important; } .preis-reiter { margin-top: 28px; } }
 </style>
 </head>
 <body>
@@ -583,98 +604,94 @@
   </div>
 
   <section class="herren" id="herren">
-    <div class="wrap">
-      <h2>Haarschnitte für Damen und Herren</h2>
-      <p class="lead">Jeder Termin beginnt mit einer persönlichen Beratung. Wir nehmen uns Zeit, hören dir zu und schneiden so, dass dein Haarschnitt zu dir und deinem Alltag passt.</p>
-      <div class="herren-grid">
-        <div class="spalte">
-          <h3>Damen</h3>
-          <p class="spalte-text">Ob Spitzen nachschneiden, ein neuer Look oder ein mutiger Kurzhaarschnitt: Wir beraten dich in Ruhe und finden gemeinsam den Schnitt, der zu deinem Haar passt.</p>
-          <h4>Haarschnitt</h4>
-          <p class="fussnote" style="margin:2px 0 0">Beratung, Waschen und Schnitt, ohne Föhnen</p>
-          <div class="row"><span>kurz<small class="inkl">je nach Haarfülle</small></span><span class="p">28 / 30 €</span></div>
-          <div class="row"><span>mittel</span><span class="p">35 €</span></div>
-          <div class="row"><span>lang</span><span class="p">39 €</span></div>
-          <h4>Waschen, Schneiden, Föhnen</h4>
-          <p class="fussnote" style="margin:2px 0 0">Beratung, Waschen, Schnitt und Föhnen</p>
-          <div class="row"><span>kurz</span><span class="p">38 €</span></div>
-          <div class="row"><span>mittel</span><span class="p">48 €</span></div>
-          <div class="row"><span>lang</span><span class="p">58 €</span></div>
-          <h4>Spitzen schneiden</h4>
-          <div class="row"><span>Refresh Cut<small class="inkl">Nur Spitzen schneiden bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
-          <p class="fussnote">Die Damenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
-        </div>
-        <div class="spalte">
-          <h3>Herren</h3>
-          <p class="spalte-text">Scherenschnitt, Fade oder einfach kurz. Den Bart bringen wir auf Wunsch gleich mit in Form.</p>
-          <h4>Haarschnitt</h4>
-          <div class="row"><span>Haarschnitt<small class="inkl">Klassischer Kurzhaarschnitt: Seiten mit der Maschine, oben mit der Schere. Ohne Waschen</small></span><span class="p">20 €</span></div>
-          <div class="row"><span>Haarschnitt Plus / Fade Cut<small class="inkl">Für Schnitte, die mehr Zeit brauchen: Fade, nur mit der Schere, längeres oder sehr dichtes Haar. Ohne Waschen</small></span><span class="p">23 €</span></div>
-          <div class="row"><span>Waschen, Schneiden, Stylen<small class="inkl">Haarschnitt oder Fade Cut inkl. Waschen &amp; Styling</small></span><span class="p">+ 3 €</span></div>
-          <div class="row"><span>Kranzhaarschnitt<small class="inkl">Seiten und Nacken sauber nachschneiden</small></span><span class="p">18 €</span></div>
-          <h4>Bart</h4>
-          <div class="row"><span>Bartrasur<small class="inkl">Zum Haarschnitt dazu: Bart formen mit Nassrasur</small></span><span class="p">+ 10 €</span></div>
-          <h4>Dauerwelle</h4>
-          <div class="row"><span>Dauerwelle Oberkopf<small class="inkl">inkl. Waschen und Schneiden</small></span><span class="p">65 €</span></div>
-          <p class="fussnote">Die Herrenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="preise">
+    <span id="preise"></span>
     <div class="wrap">
       <span class="kicker">Preise</span>
-      <h2>Föhnen, Dauerwelle, Farbe &amp; Strähnen</h2>
+      <h2>Haarschnitte für Damen und Herren</h2>
+      <p class="lead">Jeder Termin beginnt mit einer persönlichen Beratung. Wir nehmen uns Zeit, hören dir zu und schneiden so, dass dein Haarschnitt zu dir und deinem Alltag passt.</p>
+      <div class="preis-reiter" role="tablist" aria-label="Preisliste">
+        <button type="button" role="tab" aria-selected="true" data-tafel="tDamen">Damen</button>
+        <button type="button" role="tab" aria-selected="false" data-tafel="tHerren">Herren</button>
+        <button type="button" role="tab" aria-selected="false" data-tafel="tKinder">Kinder</button>
+      </div>
       <!-- Damen-Preise vom Kassenblatt übernommen (Sebastiano, 12.11.2026). Längenfärbung mittel/lang noch offen. Herren-Dauerwelle ganzer Kopf 75 € vorgemerkt, nicht angezeigt -->
-      <div class="cards chemie">
-        <div class="card">
-          <h3>Föhnen / Stylen</h3>
-          <div class="row"><span>kurz</span><span class="p">20 €</span></div>
-          <div class="row"><span>mittellang</span><span class="p">25 – 30 €</span></div>
-          <div class="row"><span>lang</span><span class="p">35 – 40 €</span></div>
-          <div class="row"><span>+ Styling mit Lockenstab / Glätteisen</span><span class="p">+ 10 €</span></div>
-        </div>
-        <div class="card">
-          <h3>Dauerwelle</h3>
-          <p class="fussnote" style="margin:2px 0 6px">inkl. Haarpflege</p>
-          <div class="row"><span>kurz</span><span class="p">70 €</span></div>
-          <div class="row"><span>mittellang</span><span class="p">85 €</span></div>
-          <div class="row"><span>lang</span><span class="p">105 €</span></div>
-        </div>
-        <div class="card">
-          <h3>Haarfarbe / Tönung</h3>
-          <p class="fussnote" style="margin:2px 0 6px">Je nach Produkt, Materialverbrauch und Haarlänge</p>
-          <div class="row"><span>Ansatzfarbe (2 cm)</span><span class="p">ab 39 €</span></div>
-          <div class="row"><span>+ Längenfärbung kurz</span><span class="p anfrage">auf Anfrage</span></div>
-          <div class="row"><span>+ Längenfärbung mittel / Bob</span><span class="p anfrage">auf Anfrage</span></div>
-          <div class="row"><span>+ Längenfärbung lang</span><span class="p anfrage">auf Anfrage</span></div>
-          <div class="row"><span>+ Farbnachbehandlung / Haarpflege</span><span class="p">+ 8 €</span></div>
-        </div>
-        <div class="card">
-          <h3>Strähnen</h3>
-          <p class="fussnote" style="margin:2px 0 6px">Je nach Technik, Material und Haarlänge</p>
-          <div class="row"><span>Oberkopf</span><span class="p">ab 40 €</span></div>
-          <div class="row"><span>Ganzer Kopf</span><span class="p">ab 80 €</span></div>
-          <div class="row"><span>Kammsträhnen</span><span class="p">ab 20 €</span></div>
-          <div class="row"><span>Haubensträhnen</span><span class="p">ab 45 €</span></div>
-          <div class="row"><span>Balayage</span><span class="p anfrage">nach Beratung</span></div>
-          <p class="fussnote">Bei Strähnen und Balayage machen wir zuerst ein Beratungsgespräch: Wir schauen uns dein Haar an und sagen dir, was möglich ist und was es kostet.</p>
-        </div>
+
+      <div class="spalte tafel" id="tDamen" role="tabpanel">
+        <h3>Damen</h3>
+        <p class="spalte-text">Ob Spitzen nachschneiden, ein neuer Look oder ein mutiger Kurzhaarschnitt: Wir beraten dich in Ruhe und finden gemeinsam den Schnitt, der zu deinem Haar passt.</p>
+        <div class="zwei"><div>
+        <h4>Haarschnitt</h4>
+        <p class="fussnote unter">Beratung, Waschen und Schnitt, ohne Föhnen</p>
+        <div class="row"><span>kurz<small class="inkl">je nach Haarfülle</small></span><span class="p">28 / 30 €</span></div>
+        <div class="row"><span>mittel</span><span class="p">35 €</span></div>
+        <div class="row"><span>lang</span><span class="p">39 €</span></div>
+        <h4>Waschen, Schneiden, Föhnen</h4>
+        <p class="fussnote unter">Beratung, Waschen, Schnitt und Föhnen</p>
+        <div class="row"><span>kurz</span><span class="p">38 €</span></div>
+        <div class="row"><span>mittel</span><span class="p">48 €</span></div>
+        <div class="row"><span>lang</span><span class="p">58 €</span></div>
+        <h4>Spitzen schneiden</h4>
+        <div class="row"><span>Refresh Cut<small class="inkl">Nur Spitzen schneiden bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
+        <p class="fussnote">Die Damenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
+
+        <h4>Föhnen / Stylen</h4>
+        <div class="row"><span>kurz</span><span class="p">20 €</span></div>
+        <div class="row"><span>mittellang</span><span class="p">25 – 30 €</span></div>
+        <div class="row"><span>lang</span><span class="p">35 – 40 €</span></div>
+        <div class="row zusatz"><span>+ Styling mit Lockenstab / Glätteisen</span><span class="p">+ 10 €</span></div>
+
+        <h4>Dauerwelle</h4>
+        <p class="fussnote unter">inkl. Haarpflege</p>
+        <div class="row"><span>kurz</span><span class="p">70 €</span></div>
+        <div class="row"><span>mittellang</span><span class="p">85 €</span></div>
+        <div class="row"><span>lang</span><span class="p">105 €</span></div>
+
+        </div><div>
+        <h4>Haarfarbe / Tönung</h4>
+        <p class="fussnote unter">Je nach Produkt, Materialverbrauch und Haarlänge</p>
+        <div class="row"><span>Ansatzfarbe (2 cm)</span><span class="p">ab 39 €</span></div>
+        <div class="row zusatz"><span>+ Längenfärbung kurz</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row zusatz"><span>+ Längenfärbung mittel / Bob</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row zusatz"><span>+ Längenfärbung lang</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row zusatz"><span>+ Farbnachbehandlung / Haarpflege</span><span class="p">+ 8 €</span></div>
+
+        <h4>Strähnen</h4>
+        <p class="fussnote unter">Je nach Technik, Material und Haarlänge</p>
+        <div class="row"><span>Oberkopf</span><span class="p">ab 40 €</span></div>
+        <div class="row"><span>Ganzer Kopf</span><span class="p">ab 80 €</span></div>
+        <div class="row"><span>Kammsträhnen</span><span class="p">ab 20 €</span></div>
+        <div class="row"><span>Haubensträhnen</span><span class="p">ab 45 €</span></div>
+        <div class="row"><span>Balayage</span><span class="p anfrage">nach Beratung</span></div>
+        <p class="fussnote">Bei Strähnen und Balayage machen wir zuerst ein Beratungsgespräch: Wir schauen uns dein Haar an und sagen dir, was möglich ist und was es kostet.</p>
+
+        <h4>Kosmetik</h4>
+        <div class="row"><span>Augenbrauen zupfen</span><span class="p">10 €</span></div>
+        <div class="row"><span>Brauen färben</span><span class="p">10 €</span></div>
+        <div class="row"><span>Wimpern färben</span><span class="p">15 €</span></div>
+        </div></div>
       </div>
 
-      <h2 style="margin-top:64px">Kinder &amp; Kosmetik</h2>
-      <div class="cards einzeln">
-        <div class="card">
-          <h3>Kinder</h3>
-          <div class="row"><span>Kinderhaarschnitt bis 14 Jahre</span><span class="p">18 €</span></div>
-          <p class="fussnote">Die Kinderpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
-          <h3 style="margin-top:34px">Kosmetik</h3>
-          <div class="row"><span>Augenbrauen zupfen</span><span class="p">10 €</span></div>
-          <div class="row"><span>Brauen färben</span><span class="p">10 €</span></div>
-          <div class="row"><span>Wimpern färben</span><span class="p">15 €</span></div>
-        </div>
+      <div class="spalte tafel" id="tHerren" role="tabpanel" hidden>
+        <h3>Herren</h3>
+        <p class="spalte-text">Scherenschnitt, Fade oder einfach kurz. Den Bart bringen wir auf Wunsch gleich mit in Form.</p>
+        <h4>Haarschnitt</h4>
+        <div class="row"><span>Haarschnitt<small class="inkl">Klassischer Kurzhaarschnitt: Seiten mit der Maschine, oben mit der Schere. Ohne Waschen</small></span><span class="p">20 €</span></div>
+        <div class="row"><span>Haarschnitt Plus / Fade Cut<small class="inkl">Für Schnitte, die mehr Zeit brauchen: Fade, nur mit der Schere, längeres oder sehr dichtes Haar. Ohne Waschen</small></span><span class="p">23 €</span></div>
+        <div class="row zusatz"><span>Waschen, Schneiden, Stylen<small class="inkl">Haarschnitt oder Fade Cut inkl. Waschen &amp; Styling</small></span><span class="p">+ 3 €</span></div>
+        <div class="row"><span>Kranzhaarschnitt<small class="inkl">Seiten und Nacken sauber nachschneiden</small></span><span class="p">18 €</span></div>
+        <h4>Bart</h4>
+        <div class="row zusatz"><span>Bartrasur<small class="inkl">Zum Haarschnitt dazu: Bart formen mit Nassrasur</small></span><span class="p">+ 10 €</span></div>
+        <h4>Dauerwelle</h4>
+        <div class="row"><span>Dauerwelle Oberkopf<small class="inkl">inkl. Waschen und Schneiden</small></span><span class="p">65 €</span></div>
+        <p class="fussnote">Die Herrenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
       </div>
+
+      <div class="spalte tafel" id="tKinder" role="tabpanel" hidden>
+        <h3>Kinder</h3>
+        <div class="row"><span>Kinderhaarschnitt bis 14 Jahre</span><span class="p">18 €</span></div>
+        <p class="fussnote">Die Kinderpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
+      </div>
+
       <p class="hinweis">Alle Preise inklusive MwSt. · Stand November 2026 · Getränke gehen aufs Haus.</p>
     </div>
   </section>
@@ -1373,6 +1390,19 @@
     requestAnimationFrame(function () { var y = Math.min(window.scrollY, 600); hero.style.setProperty("--hy", (y * 0.25) + "px"); läuft = false; });
   }, { passive: true });
 })();
+</script>
+<script>
+  // Reiter der Preisliste (seit 30.11.2026)
+  (function () {
+    var knoepfe = document.querySelectorAll(".preis-reiter button");
+    knoepfe.forEach(function (k) { k.addEventListener("click", function () {
+      knoepfe.forEach(function (x) { var an = x === k; x.setAttribute("aria-selected", an ? "true" : "false"); document.getElementById(x.dataset.tafel).hidden = !an; });
+      var t = document.getElementById(k.dataset.tafel);
+      t.querySelectorAll(".row, h3, .spalte-text").forEach(function (e) { e.style.opacity = 1; e.style.transform = "none"; });
+      var r = document.querySelector(".preis-reiter").getBoundingClientRect();
+      if (t.getBoundingClientRect().top < r.bottom) window.scrollTo({ top: window.scrollY + t.getBoundingClientRect().top - r.bottom - 16, behavior: "instant" });
+    }); });
+  })();
 </script>
 </body>
 </html>
