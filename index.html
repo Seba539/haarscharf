@@ -558,6 +558,10 @@
   /* Unterüberschrift im Kasten, z. B. „Spitzen schneiden“ bei Haarschnitt */
   .unterkat { display: flex; align-items: center; gap: 12px; font: 600 13px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-hell, #c9a66b); margin: 20px 0 2px; }
   .unterkat::after { content: ""; flex: 1; height: 1px; background: currentColor; opacity: .35; }
+
+  /* Hinweis Nachschneiden klein unten in jeder Preistafel (30.11.2026) */
+  .hinweis-unten { display: flex; gap: 8px; align-items: flex-start; margin: 16px 4px 0; padding-top: 12px; border-top: 1px solid rgba(201,166,107,.3); font-size: 11px; line-height: 1.45; color: #d9d0c3; }
+  .hinweis-unten::before { content: "i"; flex: none; display: grid; place-items: center; width: 13px; height: 13px; margin-top: 1px; border: 1px solid #c9a66b; border-radius: 50%; font: italic 600 9px/1 var(--serif); color: #c9a66b; }
 </style>
 </head>
 <body>
@@ -636,7 +640,7 @@
         <div class="row"><span>mittel</span><span class="p">35 €</span></div>
         <div class="row"><span>lang</span><span class="p">39 €</span></div>
         <h5 class="unterkat">Spitzen schneiden</h5>
-        <div class="row"><span>Refresh Cut<small class="inkl">Nur Spitzen schneiden bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
+        <div class="row"><span>Refresh Cut<small class="inkl">Nur ein kleines Stück der Spitzen ab, Länge und Form bleiben. Bei langen Haaren, ohne Waschen</small></span><span class="p">20 €</span></div>
         </div>
         <div class="kat">
         <h4>Waschen, Schneiden, Föhnen</h4>
@@ -645,7 +649,6 @@
         <div class="row"><span>mittel</span><span class="p">48 €</span></div>
         <div class="row"><span>lang</span><span class="p">58 €</span></div>
         </div>
-        <p class="fussnote allg">Die Damenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
         <div class="kat">
         <h4>Föhnen / Stylen</h4>
         <div class="row"><span>kurz</span><span class="p">20 €</span></div>
@@ -689,6 +692,7 @@
         <div class="row"><span>Brauen färben</span><span class="p">10 €</span></div>
         <div class="row"><span>Wimpern färben</span><span class="p">15 €</span></div>
         </div>
+        <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
       </div>
 
       <div class="spalte tafel" id="tHerren" role="tabpanel" hidden>
@@ -709,13 +713,13 @@
         <h4>Dauerwelle</h4>
         <div class="row"><span>Dauerwelle Oberkopf<small class="inkl">inkl. Waschen und Schneiden</small></span><span class="p">65 €</span></div>
         </div>
-        <p class="fussnote allg">Die Herrenpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
+        <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
       </div>
 
       <div class="spalte tafel" id="tKinder" role="tabpanel" hidden>
         <h3>Kinder</h3>
         <div class="row"><span>Kinderhaarschnitt bis 14 Jahre</span><span class="p">18 €</span></div>
-        <p class="fussnote">Die Kinderpreise gelten fürs Nachschneiden. Neuhaarschnitt (viel Länge ab, neue Form) kostet je nach Aufwand mehr.</p>
+        <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
       </div>
 
       <p class="hinweis">Alle Preise inklusive MwSt. · Stand November 2026</p>
@@ -789,6 +793,7 @@
             <optgroup label="Damen">
               <option>Damen Haarschnitt</option>
               <option>Waschen, Schneiden, Föhnen</option>
+              <option>Refresh Cut</option>
               <option>Komplett färben</option>
               <option>Ansatz färben</option>
               <option>Dauerwelle (Damen)</option>
@@ -1042,6 +1047,7 @@
     ["Damen", [
       ["Damen Haarschnitt", "Haarschnitt", "28–30 / 35 / 39 €", "Dauer je nach Länge", "Beratung, Waschen und Schnitt, ohne Föhnen."],
       ["Waschen, Schneiden, Föhnen", "Waschen, Schneiden, Föhnen", "38 / 48 / 58 €", "Dauer je nach Länge", "Beratung, Waschen, Schnitt und Föhnen."],
+      ["Refresh Cut", "Refresh Cut", "20 €", "", "Nur ein kleines Stück der Spitzen ab, Länge und Form bleiben. Bei langen Haaren, ohne Waschen."],
       ["Komplett färben", "Komplett färben", "auf Anfrage", "Dauer je nach Länge", "Je nach Produkt, Materialverbrauch und Haarlänge."],
       ["Ansatz färben", "Ansatz färben", "ab 39 €", "", "Je nach Produkt, Materialverbrauch und Haarlänge."],
       ["Dauerwelle (Damen)", "Dauerwelle", "70 / 85 / 105 €", "Dauer je nach Länge", "Inkl. Haarpflege."]
@@ -1138,12 +1144,14 @@
     return t;
   }
   document.getElementById("leistung").addEventListener("change", herrenOptionen);
-  // Festpreis einer Herren- oder Kinderleistung (z. B. "23 €" -> 23), sonst null
+  // Festpreis einer Herren- oder Kinderleistung (und Refresh Cut) (z. B. "23 €" -> 23), sonst null
   function festpreis(wert) {
     var p = null;
     LEISTUNGEN.forEach(function (g) {
-      if (g[0] !== "Herren" && g[0] !== "Kinder") return;
-      g[1].forEach(function (l) { var m = l[0] === wert && /^(\d+) €$/.exec(l[2]); if (m) p = +m[1]; });
+      g[1].forEach(function (l) {
+        if (g[0] !== "Herren" && g[0] !== "Kinder" && l[0] !== "Refresh Cut") return; // Refresh Cut: Damen mit Festpreis
+        var m = l[0] === wert && /^(\d+) €$/.exec(l[2]); if (m) p = +m[1];
+      });
     });
     return p;
   }
