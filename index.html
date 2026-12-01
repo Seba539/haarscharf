@@ -636,7 +636,7 @@
         <button type="button" role="tab" aria-selected="false" data-tafel="tHerren">Herren</button>
         <button type="button" role="tab" aria-selected="false" data-tafel="tKinder">Kinder</button>
       </div>
-      <!-- Damen-Preise vom Kassenblatt übernommen (Sebastiano, 12.11.2026). Längenfärbung mittel/lang noch offen. Herren-Dauerwelle ganzer Kopf 75 € vorgemerkt, nicht angezeigt -->
+      <!-- Damen-Preise vom Kassenblatt übernommen (Sebastiano, 12.11.2026). Färben seit 01.12.2026: Ansatz ab 40 €, Längen + 15 / 25 / 40 €. Herren-Dauerwelle ganzer Kopf 75 € vorgemerkt, nicht angezeigt -->
 
       <div class="spalte tafel" id="tDamen" role="tabpanel">
         <h3>Damen</h3>
@@ -676,10 +676,10 @@
         <div class="kat">
         <h4>Haarfarbe / Tönung</h4>
         <p class="fussnote unter">Je nach Produkt, Materialverbrauch und Haarlänge</p>
-        <div class="row"><span>Ansatz färben (bis 2 cm)</span><span class="p">ab 39 €</span></div>
-        <div class="row zusatz"><span>+ Längen mitfärben kurz</span><span class="p anfrage">auf Anfrage</span></div>
-        <div class="row zusatz"><span>+ Längen mitfärben mittel / Bob</span><span class="p anfrage">auf Anfrage</span></div>
-        <div class="row zusatz"><span>+ Längen mitfärben lang</span><span class="p anfrage">auf Anfrage</span></div>
+        <div class="row"><span>Ansatz färben (bis 2 cm)</span><span class="p">ab 40 €</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben kurz</span><span class="p">+ 15 €</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben mittel / Bob</span><span class="p">+ 25 €</span></div>
+        <div class="row zusatz"><span>+ Längen mitfärben lang</span><span class="p">+ 40 €</span></div>
         <div class="row zusatz"><span>+ Farbnachbehandlung / Haarpflege</span><span class="p">+ 8 €</span></div>
 
         </div>
@@ -700,7 +700,7 @@
         <div class="row"><span>Brauen färben</span><span class="p">10 €</span></div>
         <div class="row"><span>Wimpern färben</span><span class="p">15 €</span></div>
         </div>
-        <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
+        <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand, auch beim Färben. Bei einem Neuhaarschnitt (viel Länge ab, neue Form), besonders viel bzw. dichtem Haar oder mehr Farbe kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
       </div>
 
       <div class="spalte tafel" id="tHerren" role="tabpanel" hidden>
@@ -726,7 +726,7 @@
 
       <div class="spalte tafel" id="tKinder" role="tabpanel" hidden>
         <h3>Kinder</h3>
-        <div class="row"><span>Kinderhaarschnitt bis 14 Jahre</span><span class="p">18 €</span></div>
+        <div class="row"><span>Kinderhaarschnitt<small class="inkl">für Jungen bis 14 Jahre</small></span><span class="p">18 €</span></div>
         <p class="hinweis-unten">Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>
       </div>
 
@@ -1056,8 +1056,8 @@
       ["Damen Haarschnitt", "Haarschnitt", "28–30 / 35 / 39 €", "Dauer je nach Länge", "Beratung, Waschen und Schnitt, ohne Föhnen."],
       ["Waschen, Schneiden, Föhnen", "Waschen, Schneiden, Föhnen", "38 / 48 / 58 €", "Dauer je nach Länge", "Beratung, Waschen, Schnitt und Föhnen."],
       ["Refresh Cut", "Refresh Cut", "20 €", "", "Nur ein kleines Stück der Spitzen ab, Länge und Form bleiben. Bei langen Haaren, ohne Waschen."],
-      ["Komplett färben (Ansatz + Längen)", "Komplett färben (Ansatz + Längen)", "auf Anfrage", "Dauer je nach Länge", "Je nach Produkt, Materialverbrauch und Haarlänge."],
-      ["Ansatz färben", "Ansatz färben", "ab 39 €", "", "Je nach Produkt, Materialverbrauch und Haarlänge."],
+      ["Komplett färben (Ansatz + Längen)", "Komplett färben (Ansatz + Längen)", "ab 55 / 65 / 80 €", "Dauer je nach Länge", "Je nach Produkt, Materialverbrauch und Haarlänge."],
+      ["Ansatz färben", "Ansatz färben", "ab 40 €", "", "Je nach Produkt, Materialverbrauch und Haarlänge."],
       ["Dauerwelle (Damen)", "Dauerwelle", "70 / 85 / 105 €", "Dauer je nach Länge", "Inkl. Haarpflege."]
       // Strähnen / Balayage vorerst nicht anfragbar (09.11.2026): erst Beratungsgespräch
     ]],
@@ -1068,7 +1068,7 @@
       ["Dauerwelle Oberkopf (Herren)", "Dauerwelle Oberkopf", "65 €", "", "Inkl. Waschen und Schneiden."],
     ]],
     ["Kinder", [
-      ["Kinderhaarschnitt", "Kinderhaarschnitt", "18 €", "ca. 20 Min.", "Für Kinder bis 14 Jahre. Wir haben Geduld, auch wenn mal jemand nicht stillsitzen mag. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher."],
+      ["Kinderhaarschnitt", "Kinderhaarschnitt", "18 €", "ca. 20 Min.", "Für Jungen bis 14 Jahre. Wir haben Geduld, auch wenn mal jemand nicht stillsitzen mag. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher."],
       ["Etwas anderes (bitte unten schreiben)", "Etwas anderes", "", "", "Du suchst etwas, das hier nicht steht? Schreib es uns einfach unten rein."]
     ]]
   ];
@@ -1094,7 +1094,7 @@
         b.addEventListener("click", function () { waehleLeistung(l[0]); });
         raster.appendChild(b);
       });
-      if (g[0] === "Damen") raster.insertAdjacentHTML("beforeend", '<p class="kal-hinweis" style="text-align:left;grid-column:1/-1;margin:2px 0 0">Du kannst einen Haarschnitt und eine Farbe zusammen auswählen. Unsere Preise gelten für den normalen Aufwand. Bei einem Neuhaarschnitt (viel Länge ab, neue Form) oder besonders viel bzw. dichtem Haar kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>');
+      if (g[0] === "Damen") raster.insertAdjacentHTML("beforeend", '<p class="kal-hinweis" style="text-align:left;grid-column:1/-1;margin:2px 0 0">Du kannst einen Haarschnitt und eine Farbe zusammen auswählen. Unsere Preise gelten für den normalen Aufwand, auch beim Färben. Bei einem Neuhaarschnitt (viel Länge ab, neue Form), besonders viel bzw. dichtem Haar oder mehr Farbe kann es je nach Aufwand mehr kosten. Das sagen wir dir vorher.</p>');
     });
   })();
   function zeigeGruppe(name) {
@@ -1138,7 +1138,7 @@
     var preise = DAMEN_PREISE[l] || null;
     document.querySelectorAll("#laenge .lp").forEach(function (sp, i) { sp.textContent = preise ? "· " + preise[i] + " €" : ""; });
   }
-  var DAMEN_PREISE = { "Damen Haarschnitt": ["28 / 30", 35, 39], "Waschen, Schneiden, Föhnen": [38, 48, 58], "Dauerwelle (Damen)": [70, 85, 105] };
+  var DAMEN_PREISE = { "Damen Haarschnitt": ["28 / 30", 35, 39], "Waschen, Schneiden, Föhnen": [38, 48, 58], "Dauerwelle (Damen)": [70, 85, 105], "Komplett färben (Ansatz + Längen)": ["ab 55", "ab 65", "ab 80"] };
   function laengeText() {
     if (document.getElementById("damenOpt").hidden) return "";
     var t = "";
