@@ -570,6 +570,14 @@
   .termin .person-zeile input[type=text], .termin .person-zeile select { min-height: 50px; border-radius: 12px; font-size: 16px; }
   .termin .person-zeile select { -webkit-appearance: none; appearance: none; padding: 0 44px 0 14px;
     background: #242220 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%23c9a66b' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 16px center; }
+
+  /* Seit 01.12.2026: Familienbetrieb seit 1986 im Startbereich (Wunsch Sebastiano) */
+  .hero .familie { max-width: 460px; margin: 18px auto 20px; padding: 16px 10px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); }
+  .hero .familie b { display: block; font: 400 30px/1.2 var(--serif); color: var(--gold); }
+  .hero .familie span { display: block; margin-top: 6px; font-size: 15px; color: var(--muted); }
+  @media (max-width: 560px) { .hero .familie b { font-size: 25px; } }
+  /* Seit 01.12.2026: Hinweis unter Herren > Haarschnitt */
+  .kat-hinweis { font-size: 13px; color: #c9a66b; letter-spacing: .04em; margin: 2px 0 8px; }
 </style>
 </head>
 <body>
@@ -599,6 +607,7 @@
     <img src="logo.svg" alt="Haarscharf – Friseur in Solingen">
     <div class="gold"></div>
     <h1>Dein Friseur in der Solinger Innenstadt</h1>
+    <p class="familie"><b>Familienbetrieb seit&nbsp;1986</b><span>Aus Leidenschaft zum Handwerk.<br>Seit 2009 als Haarscharf, bis heute in Familienhand.</span></p>
     <p class="hero-info">Damen, Herren und Kinder<br>Ufergarten 9–11, 42651 Solingen</p>
     <p class="ohne-termin"><span aria-hidden="true">✓</span>Mit und ohne Termin</p>
     <div class="btns">
@@ -708,6 +717,7 @@
         <p class="spalte-text">Scherenschnitt, Fade oder einfach kurz. Den Bart bringen wir auf Wunsch gleich mit in Form.</p>
         <div class="kat">
         <h4>Haarschnitt</h4>
+        <p class="kat-hinweis"><span style="white-space:nowrap">Haarschnitte ohne Waschen</span> · <span style="white-space:nowrap">Waschen kostet extra</span></p>
         <div class="row"><span>Haarschnitt<small class="inkl">Klassischer Kurzhaarschnitt: Seiten mit der Maschine, oben mit der Schere. Ohne Waschen</small></span><span class="p">20 €</span></div>
         <div class="row"><span>Haarschnitt Plus / Fade Cut<small class="inkl">Für Schnitte, die mehr Zeit brauchen: Fade, nur mit der Schere, längeres oder sehr dichtes Haar. Ohne Waschen</small></span><span class="p">23 €</span></div>
         <div class="row zusatz"><span>Waschen, Schneiden, Stylen<small class="inkl">Haarschnitt oder Fade Cut inkl. Waschen &amp; Styling</small></span><span class="p">+ 3 €</span></div>
