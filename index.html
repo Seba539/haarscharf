@@ -580,6 +580,11 @@
   .kat-hinweis { font-size: 13px; color: #c9a66b; letter-spacing: .04em; margin: 2px 0 8px; }
   /* Seit 01.12.2026: Absage-Hinweis über dem Absende-Knopf (24 Std. / 50 %, Entscheidung Sebastiano) */
   .hinweis-unten.absage { margin: 4px 4px 16px; font-size: 12px; }
+  /* Seit 03.12.2026: Familienbetrieb zuerst, Ort darunter klein (Wunsch Sebastiano) */
+  .hero .familie { margin: 18px auto 22px; padding: 20px 10px; }
+  .hero .familie b { font-size: 38px; }
+  .hero h1 { font: 400 15px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 0 auto 6px; }
+  @media (max-width: 560px) { .hero .familie b { font-size: 27px; } .hero h1 { font-size: 13px; letter-spacing: .1em; } }
 </style>
 </head>
 <body>
@@ -608,9 +613,8 @@
   <div class="wrap hero">
     <p class="willkommen">Willkommen bei</p>
     <img src="logo.svg" alt="Haarscharf – Friseur in Solingen">
-    <div class="gold"></div>
-    <h1>Dein Friseur in der Solinger Innenstadt</h1>
     <p class="familie"><b>Familienbetrieb seit&nbsp;1986</b><span>Aus Leidenschaft zum Handwerk.<br>Seit 2009 als Haarscharf, bis heute in Familienhand.</span></p>
+    <h1>Dein Friseur in der Solinger Innenstadt</h1>
     <p class="hero-info">Damen, Herren und Kinder<br>Ufergarten 9–11, 42651 Solingen</p>
     <p class="ohne-termin"><span aria-hidden="true">✓</span>Mit und ohne Termin</p>
     <div class="btns">
