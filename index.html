@@ -585,6 +585,34 @@
   .hero .familie b { font-size: 38px; }
   .hero h1 { font: 400 15px/1.5 var(--sans); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); margin: 0 auto 6px; }
   @media (max-width: 560px) { .hero .familie b { font-size: 27px; } .hero h1 { font-size: 13px; letter-spacing: .1em; } }
+  /* Feiertage (verschwindet automatisch nach data-bis) */
+  .feiertage { position: relative; overflow: hidden; max-width: 760px; margin: 0 auto 34px; background: var(--card); border: 1px solid var(--line); border-top: 2px solid var(--gold); border-radius: 14px; padding: 30px 30px 24px; text-align: center; }
+  .feiertage .deko { position: absolute; top: 2px; overflow: visible; width: 92px; height: 120px; color: var(--gold); pointer-events: none; }
+  .feiertage .deko.links { left: 18px; } .feiertage .deko.rechts { right: 18px; transform: scaleX(-1); }
+  .feiertage .ft-vor { font: italic 400 17px var(--serif); color: var(--muted); }
+  .feiertage h2 { font: 400 34px/1.15 var(--serif); color: var(--gold); margin: 2px 0 6px; }
+  .feiertage .ft-text { color: var(--muted); font-size: 15px; max-width: 470px; margin: 0 auto; }
+  .feiertage .ft-extra-box { display: inline-block; margin: 18px 0 4px; background: var(--gold); color: #fff; border-radius: 14px; padding: 12px 30px 11px; box-shadow: 0 6px 18px rgba(156,122,69,.28); }
+  .feiertage .ft-extra-box b { display: block; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+  .feiertage .ft-extra-box span { display: block; font: 400 26px/1.25 var(--serif); }
+  .feiertage .ft-extra-box small { display: block; font-size: 14px; font-weight: 600; }
+  .feiertage .ft-zeilen { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 16px 0 10px; }
+  .feiertage .ft-block { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px 16px; background: var(--bg); }
+  .feiertage .ft-kopf { display: flex; align-items: center; justify-content: center; gap: 10px; padding-bottom: 10px; margin-bottom: 4px; border-bottom: 1px solid var(--line); }
+  .feiertage .ft-kopf svg { width: 30px; height: 30px; flex: none; }
+  .feiertage .ft-kopf h3 { font: 400 26px/1.2 var(--serif); }
+  .feiertage .ft-reihe { margin-top: 10px; }
+  .feiertage .ft-status { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; }
+  .feiertage .ft-status.auf { background: rgba(156,122,69,.14); color: var(--gold); }
+  .feiertage .ft-status.zu { background: rgba(107,100,91,.12); color: var(--muted); }
+  .feiertage .ft-datum { font-size: 18px; font-weight: 600; margin-top: 4px; }
+  .feiertage .ft-reihe.zu .ft-datum { font-weight: 400; color: var(--muted); }
+  .feiertage .ft-fuss { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+  .feiertage a.ft-link { color: var(--gold); font-weight: 600; text-decoration: none; }
+  .feiertage a.ft-link:hover { text-decoration: underline; }
+  .zeiten .ft-extra { grid-column: 1 / -1; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .zeiten .ft-extra b { color: var(--gold); font-weight: 600; }
+  @media (max-width: 560px) { .feiertage { padding: 74px 16px 20px; }  .feiertage .ft-zeilen { grid-template-columns: 1fr; } .feiertage h2 { font-size: 28px; } .feiertage .deko { width: 58px; height: 80px; } .feiertage .deko.links { left: 6px; } .feiertage .deko.rechts { right: 6px; } .feiertage .ft-text { padding: 0 34px; } }
 </style>
 </head>
 <body>
@@ -623,6 +651,40 @@
     </div>
   </div>
   <div class="wrap">
+    <div class="feiertage" data-bis="2027-01-02">
+      <svg class="deko links" viewBox="0 0 92 120" aria-hidden="true">
+        <g stroke="#2f5d3a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-4 8 C20 14 50 12 92 4"/><path d="M6 10l-4 9M14 11l-3 10M22 12l-2 10M30 12l0 10M38 12l2 10M46 11l3 10M54 10l4 9M62 9l4 9M70 8l5 8M78 6l5 8" stroke-width="1.8"/><path d="M6 10l3-9M14 11l4-9M22 12l4-9M30 12l4-9M38 12l5-9M46 11l5-8M54 10l5-8M62 9l5-8M70 8l5-7" stroke-width="1.8" stroke="#3d7a4c"/></g>
+        <g stroke="#9c7a45" stroke-width="1.2"><path d="M20 12v34M52 11v58M78 6v26"/></g>
+        <circle cx="20" cy="58" r="12" fill="#a3242b"/><path d="M14 58a6 6 0 0 1 6-6" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="15" y="44" width="10" height="4" rx="1" fill="#9c7a45"/>
+        <circle cx="52" cy="85" r="15" fill="#2f5d3a"/><path d="M38 84c8 4 20 4 28 0M38 91c8 4 20 4 28 0" stroke="#9c7a45" stroke-width="1.4" fill="none"/><path d="M45 79a8 8 0 0 1 7-7" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="46" y="67" width="12" height="4" rx="1" fill="#9c7a45"/>
+        <path d="M78 36l2.2 5 5.3.4-4 3.5 1.2 5.2-4.7-2.8-4.7 2.8 1.2-5.2-4-3.5 5.3-.4z" fill="#c9a24a"/>
+      </svg>
+      <svg class="deko rechts" viewBox="0 0 92 120" aria-hidden="true">
+        <g stroke="#2f5d3a" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M-4 8 C20 14 50 12 92 4"/><path d="M6 10l-4 9M14 11l-3 10M22 12l-2 10M30 12l0 10M38 12l2 10M46 11l3 10M54 10l4 9M62 9l4 9M70 8l5 8M78 6l5 8" stroke-width="1.8"/><path d="M6 10l3-9M14 11l4-9M22 12l4-9M30 12l4-9M38 12l5-9M46 11l5-8M54 10l5-8M62 9l5-8M70 8l5-7" stroke-width="1.8" stroke="#3d7a4c"/></g>
+        <g stroke="#9c7a45" stroke-width="1.2"><path d="M20 12v34M52 11v58M78 6v26"/></g>
+        <circle cx="20" cy="58" r="12" fill="#a3242b"/><path d="M14 58a6 6 0 0 1 6-6" stroke="#fff" stroke-opacity=".55" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="15" y="44" width="10" height="4" rx="1" fill="#9c7a45"/>
+        <circle cx="52" cy="85" r="15" fill="#2f5d3a"/><path d="M38 84c8 4 20 4 28 0M38 91c8 4 20 4 28 0" stroke="#9c7a45" stroke-width="1.4" fill="none"/><path d="M45 79a8 8 0 0 1 7-7" stroke="#fff" stroke-opacity=".5" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="46" y="67" width="12" height="4" rx="1" fill="#9c7a45"/>
+        <path d="M78 36l2.2 5 5.3.4-4 3.5 1.2 5.2-4.7-2.8-4.7 2.8 1.2-5.2-4-3.5 5.3-.4z" fill="#c9a24a"/>
+      </svg>
+      <span class="ft-vor">Unsere Öffnungszeiten zu</span>
+      <h2>Weihnachten &amp; Silvester</h2>
+      <p class="ft-text">Weihnachten und Neujahr stehen vor der Tür: Sichere dir rechtzeitig deinen Termin, die Tage vor den Feiertagen werden schnell voll.</p>
+      <div class="ft-extra-box"><b>Montags extra geöffnet</b><span>21.12. &amp; 28.12.</span><small>9:00 – 18:00</small></div>
+      <div class="ft-zeilen">
+        <div class="ft-block">
+          <div class="ft-kopf"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l5 8h-3l7 10h-3l8 11H10l8-11h-3l7-10h-3z" fill="#3d7a4c"/><rect x="21" y="33" width="6" height="8" fill="#8a5a2b"/><path d="M24 1.5l1.2 2.6 2.8.3-2.1 1.9.6 2.8L24 7.7l-2.5 1.4.6-2.8-2.1-1.9 2.8-.3z" fill="#c9a24a"/><circle cx="20" cy="20" r="1.8" fill="#a3242b"/><circle cx="28" cy="25" r="1.8" fill="#c9a24a"/><circle cx="18" cy="29" r="1.8" fill="#c9a24a"/><circle cx="30" cy="30" r="1.8" fill="#a3242b"/></svg><h3>Weihnachten</h3></div>
+          <div class="ft-reihe"><span class="ft-status auf">geöffnet</span><div class="ft-datum">Mo 21. bis Mi 23.12.</div></div>
+          <div class="ft-reihe zu"><span class="ft-status zu">geschlossen</span><div class="ft-datum">Do 24. bis Sa 26.12.</div></div>
+        </div>
+        <div class="ft-block">
+          <div class="ft-kopf"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><g stroke="#c9a24a" stroke-width="2.6"><path d="M24 6v8M24 34v8M6 24h8M34 24h8M11 11l6 6M31 31l6 6M37 11l-6 6M17 31l-6 6"/></g><circle cx="24" cy="24" r="3.5" fill="#c9a24a"/><g fill="#a3242b"><circle cx="24" cy="4" r="2"/><circle cx="44" cy="24" r="2"/></g><g fill="#2f5d3a"><circle cx="4" cy="24" r="2"/><circle cx="24" cy="44" r="2"/></g></svg><h3>Silvester</h3></div>
+          <div class="ft-reihe"><span class="ft-status auf">geöffnet</span><div class="ft-datum">Mo 28. bis Mi 30.12.</div></div>
+          <div class="ft-reihe zu"><span class="ft-status zu">geschlossen</span><div class="ft-datum">Do 31.12. bis Sa 02.01.</div></div>
+        </div>
+      </div>
+      <p class="ft-fuss">Dienstag und Mittwoch wie gewohnt 9:00 – 18:30</p>
+      <a class="ft-link" href="#termin">Jetzt Termin anfragen ›</a>
+    </div>
     <a class="bewertung" href="https://share.google/feYH5umiyET4nwn2m" target="_blank" rel="noopener">
       <span class="bw-zahl">4,4</span>
       <span class="bw-mitte"><span class="bw-sterne">★★★★<span class="halb">★</span></span><b>227 Google-Bewertungen</b><span>Danke an alle, die uns weiterempfehlen!</span></span>
@@ -952,6 +1014,7 @@
               <span>Dienstag – Freitag</span><span>9:00 – 18:30</span>
               <span>Samstag</span><span>8:00 – 15:00</span>
               <span>Sonntag &amp; Montag</span><span>geschlossen</span>
+              <p class="ft-extra feiertage-nur" data-bis="2027-01-02"><b>Weihnachten &amp; Neujahr</b><br>Mo 21.12. bis Mi 23.12.: geöffnet (Mo extra 9:00 – 18:00)<br>Do 24.12. bis Sa 26.12.: geschlossen<br>Mo 28.12. bis Mi 30.12.: geöffnet (Mo extra 9:00 – 18:00)<br>Do 31.12. bis Sa 02.01.: geschlossen</p>
             </div>
           </div>
           <div class="zeile"><span class="label">Telefon &amp; WhatsApp</span><p><a href="tel:+492122260684">0212 2260684</a></p></div>
@@ -990,7 +1053,15 @@
   var OEFFNUNG = { 2: [540, 1050], 3: [540, 1050], 4: [540, 1050], 5: [540, 1050], 6: [480, 840] }; // letzte Startzeit: Di–Fr 17:30, Sa 14:00 (Zeitfenster enden 30 Min. vor Schluss: Di–Fr 18 Uhr, Sa 14:30)
   var MONATE_VORAUS = 3;
   // Feiertage NRW (und weitere geschlossene Tage) als "JJJJ-MM-TT"
-  var GESCHLOSSEN = ["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-03-26","2027-03-29","2027-05-01","2027-05-06","2027-05-17","2027-05-27","2027-10-03","2027-11-01","2027-12-24","2027-12-25","2027-12-26","2027-12-31"];
+  var GESCHLOSSEN = ["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-02","2027-03-26","2027-03-29","2027-05-01","2027-05-06","2027-05-17","2027-05-27","2027-10-03","2027-11-01","2027-12-24","2027-12-25","2027-12-26","2027-12-31"];
+  // Zusätzlich geöffnete Tage: "JJJJ-MM-TT": [erste Startzeit, letzte Startzeit] in Minuten (9–18 Uhr → letzte Startzeit 17:00)
+  var EXTRA_OFFEN = { "2026-12-21": [540, 1020], "2026-12-28": [540, 1020] };
+  // Feiertagshinweise nach ihrem Enddatum (data-bis) automatisch ausblenden
+  document.querySelectorAll("[data-bis]").forEach(function (el) { if (new Date(el.getAttribute("data-bis") + "T23:59:59") < new Date()) el.remove(); });
+  function oeffnungAm(tag) {
+    var k = tag.getFullYear() + "-" + zweistellig(tag.getMonth() + 1) + "-" + zweistellig(tag.getDate());
+    return EXTRA_OFFEN[k] || OEFFNUNG[tag.getDay()];
+  }
   var TAGNAMEN = ["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
   var MONATSNAMEN = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
   var jetzt = new Date();
@@ -1003,7 +1074,7 @@
   function zweistellig(n) { return (n < 10 ? "0" : "") + n; }
   function zeitText(min) { return Math.floor(min / 60) + ":" + zweistellig(min % 60); }
   function freieZeiten(tag) {
-    var o = OEFFNUNG[tag.getDay()];
+    var o = oeffnungAm(tag);
     if (!o || tag < heute || tag > bis) return [];
     var schluessel = tag.getFullYear() + "-" + zweistellig(tag.getMonth() + 1) + "-" + zweistellig(tag.getDate());
     if (GESCHLOSSEN.indexOf(schluessel) > -1) return [];
@@ -1048,11 +1119,11 @@
     var box = document.getElementById("zeit");
     box.innerHTML = "";
     // Zeitfenster statt genauer Uhrzeit: der Salon sucht die passende Zeit selbst aus
-    var frei = freieZeiten(tag), ende = OEFFNUNG[tag.getDay()][1] + 30;
+    var frei = freieZeiten(tag), ende = oeffnungAm(tag)[1] + 30;
     function u(m) { return m % 60 ? zeitText(m) : String(m / 60); }
     // Zeiträume im 1,5-Stunden-Takt ab Öffnung, ein kurzer Rest hängt am letzten dran
     var fenster = [];
-    for (var a = OEFFNUNG[tag.getDay()][0]; a < ende; a += 90) fenster.push([a, Math.min(a + 90, ende)]);
+    for (var a = oeffnungAm(tag)[0]; a < ende; a += 90) fenster.push([a, Math.min(a + 90, ende)]);
     if (fenster.length > 1 && fenster[fenster.length - 1][1] - fenster[fenster.length - 1][0] < 60) { fenster[fenster.length - 2][1] = ende; fenster.pop(); }
     fenster.forEach(function (f, i) {
       var drin = frei.filter(function (m) { return m >= f[0] && m < f[1]; });
