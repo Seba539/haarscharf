@@ -40,7 +40,7 @@
   },
   "openingHoursSpecification": [
     {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Friday"], "opens": "09:00", "closes": "18:30"},
-    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "08:00", "closes": "15:00"}
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "09:00", "closes": "15:00"}
   ],
   "priceRange": "€",
   "sameAs": ["https://www.instagram.com/haarscharf.solingen/", "https://www.facebook.com/HaarscharfSolingen/"]
@@ -1291,7 +1291,7 @@
           <div class="block"><h3>Öffnungszeiten</h3>
             <div class="zeiten">
               <div class="preis"><span class="name">Dienstag – Freitag</span><span class="punkte"></span><span class="p">9:00 – 18:30</span></div>
-              <div class="preis"><span class="name">Samstag</span><span class="punkte"></span><span class="p">8:00 – 15:00</span></div>
+              <div class="preis"><span class="name">Samstag</span><span class="punkte"></span><span class="p">9:00 – 15:00</span></div>
               <div class="preis zu"><span class="name">Sonntag &amp; Montag</span><span class="punkte"></span><span class="p">geschlossen</span></div>
             </div>
           </div>
@@ -1334,7 +1334,7 @@
 
   // ---------- Kalender ----------
   // Öffnungszeiten: [Wochentag] = [erste Startzeit, letzte Startzeit] in Minuten. Mo/So geschlossen.
-  var OEFFNUNG = { 2: [540, 1050], 3: [540, 1050], 4: [540, 1050], 5: [540, 1050], 6: [480, 840] }; // letzte Startzeit: Di–Fr 17:30, Sa 14:00 (Zeitfenster enden 30 Min. vor Schluss: Di–Fr 18 Uhr, Sa 14:30)
+  var OEFFNUNG = { 2: [540, 1050], 3: [540, 1050], 4: [540, 1050], 5: [540, 1050], 6: [540, 840] }; // letzte Startzeit: Di–Fr 17:30, Sa 14:00 (Zeitfenster enden 30 Min. vor Schluss: Di–Fr 18 Uhr, Sa 14:30)
   var MONATE_VORAUS = 3;
   // Feiertage NRW (und weitere geschlossene Tage) als "JJJJ-MM-TT"
   var GESCHLOSSEN = ["2026-12-24","2026-12-25","2026-12-26","2026-12-31","2027-01-01","2027-01-02","2027-03-26","2027-03-29","2027-05-01","2027-05-06","2027-05-17","2027-05-27","2027-10-03","2027-11-01","2027-12-24","2027-12-25","2027-12-26","2027-12-31"];
