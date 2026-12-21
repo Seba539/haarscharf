@@ -1549,8 +1549,33 @@
     var kosm = [["zupfen", "Augenbrauen zupfen", "Augenbrauen", 10], ["faerben", "Brauen färben", "Brauen färben", 10], ["wimpern", "Wimpern färben", "Wimpern färben", 15]];
     var kosmAn = !document.getElementById("kosmetikOpt").hidden;
     var herrenAn = !document.getElementById("herrenOpt").hidden;
+    if (basis === null && !document.getElementById("damenOpt").hidden) {
+      // Damen (seit 21.12.2026): jede Leistung mit eigenem Preis, Farbe kommt auf den Schnitt drauf,
+      // z. B. "Damen Haarschnitt (lang) 39 € + Ansatz färben (bis 2 cm) ab 40 € = ab 79 €"
+      var lw = gewaehlt("laenge");
+      var li = !document.getElementById("laengeBox").hidden && lw ? ["kurz", "mittel", "lang"].indexOf(lw) : -1;
+      var posten = [], dsumme = 0, ab = false, offen = false;
+      [l, damenFarbe].forEach(function (name) {
+        if (!name) return;
+        var p = null, zusatz = "";
+        if (name === "Ansatz färben") {
+          var a = gewaehlt("ansatz") || "";
+          zusatz = a ? " (" + a + ")" : "";
+          if (a) p = "ab 40"; // auch über 2 cm: mindestens 40 €, Rest nach Aufwand
+        } else if (DAMEN_PREISE[name]) {
+          zusatz = li >= 0 ? " (" + lw + ")" : (lw === "unsicher" ? " (Länge: weiß ich nicht genau)" : "");
+          if (li >= 0) p = String(DAMEN_PREISE[name][li]);
+          // Farbe und Dauerwelle in der Nachricht immer mit „ab“ (Wunsch Sebastiano, 21.12.2026)
+          if (p && /färben|Dauerwelle/.test(name) && !/^ab /.test(p)) p = "ab " + p;
+        }
+        if (p) { posten.push(name + zusatz + " " + p + " €"); dsumme += +/\d+/.exec(p)[0]; if (/ab|\//.test(p)) ab = true; }
+        else { posten.push(name + zusatz + " (Preis nach Aufwand)"); offen = true; }
+      });
+      if (kosmAn) kosm.forEach(function (x) { if (document.getElementById(x[0]).checked) { posten.push(x[2] + " " + x[3] + " €"); dsumme += x[3]; } });
+      return posten.join(" + ") + (posten.length > 1 && !offen ? " = " + (ab ? "ab " : "") + dsumme + " €" : "");
+    }
     if (basis === null) {
-      // Damen und Leistungen ohne Festpreis: wie bisher
+      // Leistungen ohne Festpreis und ohne Damen-Auswahl: wie bisher
       var t = l + (damenFarbe ? " + " + damenFarbe : "");
       var k = [];
       if (kosmAn) kosm.forEach(function (x) { if (document.getElementById(x[0]).checked) k.push(x[1]); });
@@ -1568,8 +1593,9 @@
       var n = document.getElementById("neu");
       if (n.checked && !n.parentNode.hidden) { teile.push("Neuhaarschnitt (nach Aufwand)"); nachAufwand = true; }
     }
-    var t2 = l + " " + basis + " €";
-    if (teile.length) t2 += " + " + teile.join(" + ") + " = " + (nachAufwand ? "ab " : "") + summe + " €";
+    var mitAb = /Dauerwelle/.test(l); // Dauerwelle immer mit „ab“ (Wunsch Sebastiano, 21.12.2026)
+    var t2 = l + " " + (mitAb ? "ab " : "") + basis + " €";
+    if (teile.length) t2 += " + " + teile.join(" + ") + " = " + (nachAufwand || mitAb ? "ab " : "") + summe + " €";
     return t2;
   }
   zeigeGruppe("Damen");
